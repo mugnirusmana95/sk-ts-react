@@ -1,7 +1,9 @@
-import LoginPage from '~/pages/unauth/login'
-import RegisterPage from '~/pages/unauth/register'
+import HomePage from '~/pages/unauth/home'
+import ScanQrPage from '~/pages/unauth/scanQr'
+import UserAuthPage from '~/pages/unauth/userAuth'
 
 export const unauthRoute = [
-  { path: '/login', element: <LoginPage /> },
-  { path: '/register', element: <RegisterPage /> },
+  { path: '/', element: <HomePage /> },
+  { path: '/scan-qr', element: <ScanQrPage /> },
+  { path: '/sign-in', element: <UserAuthPage /> }
 ]

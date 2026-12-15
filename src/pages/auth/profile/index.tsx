@@ -1,190 +1,75 @@
-import { useState } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
-import { FaRegEye, FaRegEyeSlash } from "react-icons/fa"
+import { useState, useMemo } from 'react'
 
+import { FaSpinner } from 'react-icons/fa'
+
+import PublicHeader from '~/components/header/public'
 import Card from '~/components/card'
-import Breadcrumb from '~/components/breadcrumb'
-
-import FormInput from '~/components/formInput'
-import FormCheckbox from '~/components/formCheckbox'
-import FormToggle from '~/components/formToggle'
-import FormTextarea from '~/components/formTextArea'
-import FormSelect from '~/components/formSelect'
 import Button from '~/components/button'
-import Table, { type TSortInput } from '~/components/table'
-import ActionButton from '~/components/table/actionButton'
-import { useTranslation } from '~/hooks/useTranslation'
-
-import { zodResolver } from '@hookform/resolvers/zod'
-import { formSchema, type TFormSchema } from '~/validators/profile'
-
-type TUser = { id: number; name: string; profile: { email: string } }
+import Confirmation from '~/components/confirmation'
+import { usePublicUserProfile, usePublicUserSignOut } from '~/features/publicUser/hook'
 
 const ProfilePage = () => {
-  const [checkedList, setCheckedList] = useState<string[]>([])
-  const [showPassword, setShowPassword] = useState<boolean>(false)
-  const [sortData, setSortData] = useState<TSortInput[]>([])
-  const [pagination, setPagination] = useState({
-    page: 1,
-    limit: 10,
-    totalData: 1000,
-    totalPage: 100,
-    hasPrevPage: false,
-    hasNextPage: true
-  })
-  const { t } = useTranslation()
+  const [showSignOut, setShowSignOut] = useState<boolean>(false)
 
-  const methods = useForm<TFormSchema>({
-    mode: 'onChange',
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      input: "",
-      inputInactive: "",
-      checkbox: true,
-      checkboxInactive: true,
-      toggle: false,
-      toggleInactive: true,
-      textarea: "",
-      textareaInactive: "",
-      select: undefined,
-      selectInactive: 1,
-    },
-  })
+  const onPublicUserSignOut = usePublicUserSignOut()
+  const propfile = usePublicUserProfile()
 
-  const onSubmit = (data: TFormSchema) => {
-    console.log('data ', data)
-  }
+  const isPending = useMemo(() => {
+    return propfile?.isPending || onPublicUserSignOut?.isPending
+  }, [
+    propfile?.isPending,
+    onPublicUserSignOut?.isPending
+  ])
 
-  const onReset = () => {
-    methods.reset()
+  const data = useMemo(() => {
+    return propfile?.data
+  }, [propfile?.data])
+
+  const handleSignOut = () => {
+    onPublicUserSignOut.mutate()
   }
 
   return (
-    <div className="flex w-full flex-col gap-5">
-      <Breadcrumb
-        title={t("title", { target: "profile" })}
-        subtitle={t("subtitle", { target: "profile" })}
-        data={[
-          { title: t("title", { target: "profile" }) }
-        ]}
+    <div className="w-full flex flex-col gap-3 md:gap-5">
+      <PublicHeader title="Profile" hideBack />
+
+      <div className="w-full flex-1 min-h-0 flex flex-col gap-3 md:gap-5 overflow-y-auto no-scrollbar pb-10">
+        <Card>
+          <div className="w-full flex flex-col gap-3">
+            <div className="w-full flex flex-row gap-1">
+              <span className="w-36">Meja</span>
+              <span>{isPending ? <FaSpinner className="animate-spin" /> : data?.table.name}</span>
+            </div>
+
+            <div className="w-full flex flex-row gap-1">
+              <span className="w-36">Panggilan</span>
+              <span>{isPending ? <FaSpinner className="animate-spin" /> : data?.publicUser?.title}</span>
+            </div>
+
+            <div className="w-full flex flex-row gap-1">
+              <span className="w-36">Nama</span>
+              <span>{isPending ? <FaSpinner className="animate-spin" /> : data?.publicUser?.name}</span>
+            </div>
+
+            <div className="w-full flex flex-row gap-1">
+              <span className="w-36">Nomor Telepon</span>
+              <span>{isPending ? <FaSpinner className="animate-spin" /> : `${data?.publicUser?.phoneCode?.code}${data?.publicUser?.phoneNumber}`}</span>
+            </div>
+          </div>
+        </Card>
+
+        <Button label="Keluar" isLoading={isPending} isWidthFull onClick={() => setShowSignOut(true)} />
+      </div>
+
+
+      <Confirmation
+        open={showSignOut}
+        title="Keluar Aplikasi"
+        message="Jika anda keluar dan terdapat transaksi yang belum dibayar, anda hanya dapat melakukan pembayaran menggunakan tunai atau QR manual yang tersedia dikasir, lanjutkan keluar?"
+        onClose={() => setShowSignOut(false)}
+        isLoading={isPending}
+        onConfirm={handleSignOut}
       />
-
-      <Card>
-        <div className="w-full flex flex-col gap-5">
-
-          <FormProvider {...methods}>
-            <form
-              onSubmit={methods.handleSubmit(onSubmit)}
-              onReset={onReset}
-              className="w-full flex flex-col gap-5"
-            >
-              <FormInput label="Password" name="password" type={showPassword ? 'text' : 'password'} placeholder="Password" required iconRight={showPassword ? <FaRegEye /> : <FaRegEyeSlash />} onClickIconRight={() => setShowPassword(!showPassword)} />
-
-              <FormInput label="Input" name="input" placeholder="Input" required />
-
-              <FormInput label="Input Inactive" name="inputInactive" disabled placeholder="Input Inactive" />
-
-              <FormCheckbox label="Checkbox" name="checkbox" required />
-
-              <FormCheckbox label="Checkbox Inactive" name="checkboxInactive" disabled />
-
-              <FormToggle label="Toggle" name="toggle" required />
-
-              <FormToggle label="Toggle Inactive" name="toggleInactive" disabled />
-
-              <FormTextarea label="Textarea" name="textarea" placeholder="Textarea" required />
-
-              <FormTextarea label="Textarea Inactive" name="textareaInactive" disabled placeholder="Textarea Inactive" />
-
-              <FormSelect
-                label="Select"
-                name="select"
-                required
-                value={1}
-                options={[
-                  { value: 1, label: 'Selected' },
-                  { value: 2, label: 'Option Unselected' },
-                  { value: 3, label: 'Option Unselected' },
-                  { value: 4, disabled: true, label: 'Option Inactive' },
-                ]}
-                searchable
-                placeholder="Select"
-              />
-
-              <FormSelect
-                label="Select Inactive"
-                name="selectInactive"
-                options={[]}
-                searchable
-                disabled
-                placeholder="Select Inactive"
-              />
-
-              <div className="w-full flex flex-row gap-5 justify-end">
-                <Button label="Reset" type="reset" variant="reset" />
-                <Button label="Submit" type="submit" variant="theme" />
-              </div>
-            </form>
-          </FormProvider>
-        </div>
-      </Card>
-
-      <Card>
-        <Table<TUser>
-          withIncrement
-          withCheckbox
-          checkedData={{
-            uniqueKey: 'id',
-            list: checkedList
-          }}
-          data={[
-            { id: 1, name: 'Ade Mugni Rusmana', profile: { email: 'mugnirusmana95@gmail.com' } }
-          ]}
-          columns={[
-            {
-              id: 'id',
-              header: 'User ID',
-              sortable: true,
-              value: 'id',
-            },
-            {
-              id: 'name',
-              header: 'Nama',
-              sortable: true,
-              value: 'name',
-            },
-            {
-              id: 'email',
-              header: 'Email',
-              sortable: true,
-              value: 'profile.email',
-              customRender: (val) => <a href={`mailto:${val}`}>{val}</a>,
-            }
-          ]}
-          actionColumn={(item) => {
-            return (
-              <div className='flex flex-row items-center gap-2'>
-                <ActionButton onClick={() => console.log('item ', item)} type="view" tooltip="Lihat Detail" />
-                <ActionButton onClick={() => console.log('item ', item)} type="edit" tooltip="Ubah" />
-                <ActionButton onClick={() => console.log('item ', item)} type="delete" tooltip="Hapus" />
-              </div>
-            )
-          }}
-          pagination={pagination}
-          defaultSort={sortData}
-          onSortChange={(sort) => setSortData(sort)}
-          onLimitChange={(limit) => setPagination((prev) => ({ ...prev, limit }))}
-          onPageChange={(page) => setPagination((prev) => ({ ...prev, page }))}
-          onChecked={(rows, checked) => {
-            const ids = rows.map((r) => String(r.id))
-            setCheckedList((prev) =>
-              checked
-                ? Array.from(new Set([...prev, ...ids]))
-                : prev.filter((id) => !ids.includes(id))
-            )
-          }}
-        />
-      </Card>
     </div>
   )
 }

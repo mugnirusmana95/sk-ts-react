@@ -23,7 +23,7 @@ const BaseInput = ({ label, error, className, required, ...props }: FormInputPro
       )}
       <div
         className={`flex w-full flex-row rounded border bg-theme-surface text-theme-text py-1 transition-colors duration-300 ${error
-          ? 'border-danger'
+          ? 'border-danger animate-shake'
           : 'border-theme-border focus-within:border-theme-accent hover:border-theme-accent/70'
           }`}
       >

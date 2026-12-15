@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react'
 import { Controller, useFormContext, type UseFormReturn } from 'react-hook-form'
 
 type FormInputProps = Omit<ComponentProps<'input'>, 'name'> & {
+  capitalize?: boolean
   iconLeft?: React.ReactNode
   iconRight?: React.ReactNode
   onClickIconLeft?: () => void
@@ -21,9 +22,19 @@ const BaseInput = ({
   error,
   className,
   required,
+  capitalize = false,
+  onChange,
   ...props
 }: FormInputProps) => {
   const id = props.id ?? props.name
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (capitalize) {
+      event.target.value = event.target.value.toUpperCase()
+    }
+
+    onChange?.(event)
+  }
 
   return (
     <div className="flex flex-col gap-1">
@@ -37,7 +48,7 @@ const BaseInput = ({
       )}
       <div
         className={`flex w-full flex-row rounded border bg-theme-surface text-theme-text py-1 transition-colors duration-300 ${error
-          ? 'border-danger'
+          ? 'border-danger animate-shake'
           : 'border-theme-border focus-within:border-theme-accent hover:border-theme-accent/70'
           }`}
       >
@@ -55,6 +66,7 @@ const BaseInput = ({
           id={id}
           aria-invalid={!!error}
           className={`w-full bg-transparent px-2 text-theme-text placeholder:text-theme-text-muted transition-colors duration-300 outline-none disabled:cursor-not-allowed disabled:opacity-50 ${className ?? ''}`}
+          onChange={handleChange}
           {...props}
         />
 

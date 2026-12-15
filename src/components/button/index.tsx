@@ -1,21 +1,22 @@
 import type { ComponentProps } from 'react'
 import { AiOutlineLoading3Quarters } from 'react-icons/ai'
 
-type TButtonType = 'primary' | 'danger' | 'info' | 'success' | 'reset' | 'theme' | null
+export type TButtonType = 'primary' | 'danger' | 'info' | 'success' | 'reset' | 'warning' | 'theme' | null
 
 type ButtonProps = Omit<ComponentProps<'button'>, 'name'> & {
   isLoading?: boolean
   variant?: TButtonType
   isWidthFull?: boolean
-  label?: string
+  label?: React.ReactNode
 }
 
 const variantClasses: Record<Exclude<TButtonType, null>, string> = {
   theme: 'border-theme-accent bg-theme-accent text-theme-on-accent hover:bg-theme-accent-hover hover:border-theme-accent-hover',
   primary: 'border-theme-accent bg-theme-accent text-theme-on-accent hover:bg-theme-accent-hover hover:border-theme-accent-hover',
-  danger: 'border-danger bg-danger text-white hover:opacity-90',
-  info: 'border-info bg-info text-white hover:opacity-90',
-  success: 'border-success bg-success text-white hover:opacity-90',
+  danger: 'border-danger bg-danger text-theme-on-accent hover:opacity-90',
+  warning: 'border-warning bg-warning text-theme-on-accent hover:opacity-90',
+  info: 'border-info bg-info text-theme-on-accent hover:opacity-90',
+  success: 'border-success bg-success text-theme-on-accent hover:opacity-90',
   reset: 'border-theme-border bg-theme-secondary text-theme-text hover:bg-theme-hover',
 }
 

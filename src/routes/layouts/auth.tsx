@@ -1,18 +1,15 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 
-import { useIsAuthed } from '~/stores/auth'
+import { useIsPublicUserAuthed } from '~/stores/authPublicUser'
 
-import Sidebar from '~/components/sidebar'
 import Themebar from '~/components/themebar'
-import Header from '~/components/header'
+import BottomNavigation from '~/components/bottomNavigation'
 
 const AuthLayout = () => {
-  const isAuth = useIsAuthed()
+  const isAuth = useIsPublicUserAuthed()
   const location = useLocation()
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   const mainRef = useRef<HTMLElement>(null)
-
   useLayoutEffect(() => {
     if (mainRef.current) mainRef.current.scrollTop = 0
   }, [location.pathname])
@@ -22,7 +19,7 @@ const AuthLayout = () => {
 
     return (
       <Navigate
-        to="/login"
+        to="/"
         replace
         state={isLogout ? null : { from: location }}
       />
@@ -30,30 +27,26 @@ const AuthLayout = () => {
   }
 
   return (
-    <div className="h-dvh w-full overflow-hidden flex flex-row font-inter bg-theme-main text-theme-text transition-colors duration-300">
-      <Sidebar
-        mobileOpen={mobileSidebarOpen}
-        onCloseMobile={() => setMobileSidebarOpen(false)}
-      />
-      <Themebar top="top-12 lg:top-18" />
+    <div className="w-full flex flex-col items-center justify-center bg-theme-main font-quicksand relative isolate">
+      <div className="w-full md:w-150 h-screen p-3 md:p-5 z-10 relative overflow-y-hidden">
+        <Outlet />
 
-      <div className="flex-1 min-w-0 h-full flex flex-col bg-theme-main transition-colors duration-300 z-10">
-        <Header onOpenSidebar={() => setMobileSidebarOpen(true)} />
-
-        <main
-          ref={mainRef}
-          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar px-3 py-3 md:px-5 md:py-4 lg:px-7 lg:py-5"
-        >
-          <div
-            key={location.pathname}
-            className="w-full min-h-full animate-page-in motion-reduce:animate-none"
-          >
-            <Outlet />
-          </div>
-        </main>
+        <BottomNavigation />
       </div>
+
+      <div className="w-100 h-100 rounded-full duration-300 fixed -left-50 -top-50 opacity-10 bg-theme-accent z-5" />
+      <div className="w-100 h-100 rounded-full duration-300 fixed -left-30 -top-60 opacity-5 bg-theme-accent z-5" />
+
+      <div className="hidden md:block w-100 h-100 rounded-full duration-300 fixed -right-50 -bottom-50 opacity-10 bg-theme-accent z-5" />
+      <div className="hidden md:block w-100 h-100 rounded-full duration-300 fixed -right-30 -bottom-60 opacity-5 bg-theme-accent z-5" />
+
+      <div className="w-150 h-150 rounded-full duration-300 fixed -left-75 -bottom-75 opacity-10 bg-theme-other z-5" />
+      <div className="w-150 h-150 rounded-full duration-300 fixed -left-40 -bottom-100 opacity-10 bg-theme-other z-5" />
+
+      <Themebar top={'top-15'} />
     </div>
   )
 }
 
 export default AuthLayout
+

@@ -1,8 +1,7 @@
-import DashboardPage from '~/pages/auth/dashboard'
+import MenusPage from '~/pages/auth/menus'
 import ProfilePage from '~/pages/auth/profile'
 
 export const authRoute = [
-  { path: '/dashboard', element: <DashboardPage /> },
+  { path: '/menus', element: <MenusPage /> },
   { path: '/profile', element: <ProfilePage /> },
-  { path: '/test', element: <ProfilePage /> },
 ]

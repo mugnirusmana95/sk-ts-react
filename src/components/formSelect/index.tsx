@@ -154,7 +154,7 @@ const BaseSelect = <T, V = unknown>({
   return (
     <div ref={rootRef} className="flex w-full flex-col gap-1">
       {label && (
-        <span className="text-sm font-medium text-theme-text transition-colors duration-300">
+        <span className={`text-sm font-medium transition-colors duration-300 ${error ? 'text-danger' : 'text-theme-text'}`}>
           {label} {required && <span className="text-danger">*</span>}
         </span>
       )}
@@ -167,7 +167,7 @@ const BaseSelect = <T, V = unknown>({
           aria-invalid={!!error}
           tabIndex={disabled ? -1 : 0}
           className={`flex h-9 w-full flex-row items-stretch overflow-hidden rounded border bg-theme-surface outline-none transition-colors duration-300 ${error
-            ? 'border-danger'
+            ? 'border-danger animate-shake'
             : 'border-theme-border hover:border-theme-accent focus:border-theme-accent'
             } ${disabled
               ? 'cursor-not-allowed bg-theme-hover opacity-60'
@@ -201,7 +201,7 @@ const BaseSelect = <T, V = unknown>({
           )}
 
           <span className="flex w-7 shrink-0 items-center justify-center text-theme-text-secondary transition-colors duration-300">
-            <IoChevronDown className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+            <IoChevronDown className={`transition-transform duration-200 ${error ? 'text-danger' : ''} ${open ? 'rotate-180' : ''}`} />
           </span>
         </div>
 
@@ -285,15 +285,18 @@ function FormSelect<T, V = unknown>({
     <Controller
       name={name}
       control={form.control}
-      render={({ field, fieldState }) => (
-        <BaseSelect<T, V>
-          {...props}
-          inputRef={field.ref}
-          value={(field.value ?? null) as V | null}
-          onChange={(v) => field.onChange(v)}
-          error={fieldState.error?.message ?? error}
-        />
-      )}
+      render={({ field, fieldState }) => {
+
+        return (
+          <BaseSelect<T, V>
+            {...props}
+            inputRef={field.ref}
+            value={(field.value ?? null) as V | null}
+            onChange={(v) => field.onChange(v)}
+            error={fieldState.error?.message ?? error}
+          />
+        )
+      }}
     />
   )
 }

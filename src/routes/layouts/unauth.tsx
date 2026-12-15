@@ -1,25 +1,47 @@
-import { useEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
-import { useIsAuthed } from '~/stores/auth'
+
+import { useIsPublicUserAuthed } from '~/stores/authPublicUser'
+
+import Themebar from '~/components/themebar'
 
 const UnauthLayout = () => {
-  const isAuth = useIsAuthed()
-  const { pathname, search, hash } = useLocation()
+  const isAuth = useIsPublicUserAuthed()
+  const location = useLocation()
+  const mainRef = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    if (isAuth && pathname) sessionStorage.setItem('NEXT_UNAUTH', pathname + search + hash)
-    else sessionStorage.removeItem('NEXT_UNAUTH')
-  }, [isAuth, pathname, search, hash])
+  useLayoutEffect(() => {
+    if (mainRef.current) mainRef.current.scrollTop = 0
+  }, [location.pathname])
 
   if (isAuth) {
-    const goNextAuth = sessionStorage.getItem('NEXT_AUTH')
-    return <Navigate to={goNextAuth ?? '/dashboard'} replace />
+    const isLogout = location.state?.reason === 'logout'
+
+    return (
+      <Navigate
+        to="/menus"
+        replace
+        state={isLogout ? null : { from: location }}
+      />
+    )
   }
 
   return (
-    <div>
-      Unauth <br />
-      <Outlet />
+    <div className="w-full flex flex-col items-center justify-center bg-theme-main font-quicksand relative isolate">
+      <div className="w-full md:w-150 h-screen p-3 md:p-5 z-10 relative overflow-y-hidden">
+        <Outlet />
+      </div>
+
+      <div className="w-100 h-100 rounded-full duration-300 fixed -left-50 -top-50 opacity-10 bg-theme-accent z-5" />
+      <div className="w-100 h-100 rounded-full duration-300 fixed -left-30 -top-60 opacity-5 bg-theme-accent z-5" />
+
+      <div className="hidden md:block w-100 h-100 rounded-full duration-300 fixed -right-50 -bottom-50 opacity-10 bg-theme-accent z-5" />
+      <div className="hidden md:block w-100 h-100 rounded-full duration-300 fixed -right-30 -bottom-60 opacity-5 bg-theme-accent z-5" />
+
+      <div className="w-150 h-150 rounded-full duration-300 fixed -left-75 -bottom-75 opacity-10 bg-theme-other z-5" />
+      <div className="w-150 h-150 rounded-full duration-300 fixed -left-40 -bottom-100 opacity-10 bg-theme-other z-5" />
+
+      <Themebar top={'top-15'} />
     </div>
   )
 }

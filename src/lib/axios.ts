@@ -2,7 +2,7 @@ import axios from 'axios'
 import { toast } from 'sonner'
 import type { AxiosResponse } from 'axios'
 
-import { useAuthStore } from '~/stores/auth'
+import { usePublicUserStore } from '~/stores/authPublicUser'
 import type { ApiResponse } from '~/lib/api-types'
 
 const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -22,7 +22,7 @@ http.interceptors.response.use(
     toast.error(message)
 
     if (axios.isAxiosError(error) && (error?.response?.data?.status === 401 || error.response?.status === 401)) {
-      useAuthStore.getState().logout()
+      usePublicUserStore.getState().signOut()
     }
     return Promise.reject(error)
   },

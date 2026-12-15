@@ -153,7 +153,7 @@ const BaseToggle = ({
         {labelPosition === 'left' && labelContent}
 
         <div
-          className={`relative inline-flex shrink-0 items-center rounded-full border transition-colors duration-300 focus-within:ring-2 focus-within:ring-theme-accent/40 ${selectedSize.track} ${trackClass} ${error && !disabled ? 'border-danger!' : ''}`}
+          className={`relative inline-flex shrink-0 items-center rounded-full border transition-colors duration-300 focus-within:ring-2 focus-within:ring-theme-accent/40 ${selectedSize.track} ${trackClass} ${error && !disabled ? 'border-danger! animate-shake' : ''}`}
         >
           <span
             className={`pointer-events-none flex items-center justify-center rounded-full shadow-sm transition-all duration-300 ${selectedSize.thumb} ${thumbClass} ${checked ? selectedSize.translate : 'translate-x-0'}`}
