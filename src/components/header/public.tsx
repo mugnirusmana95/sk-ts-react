@@ -1,14 +1,18 @@
-import { FaChevronLeft } from "react-icons/fa6"
 import { useNavigate } from 'react-router'
+import { MdArrowBack } from 'react-icons/md'
 
 export type TPublicHeaderType = {
   title: string
+  icon?: React.ReactNode
+  subtitle?: React.ReactNode
   hideBack?: boolean
   onBack?: () => void
 }
 
 const PublicHeader = ({
   title,
+  icon,
+  subtitle,
   hideBack = false,
   onBack,
 }: TPublicHeaderType) => {
@@ -25,20 +29,38 @@ const PublicHeader = ({
   const renderBackHandle = () => {
     if (!hideBack) {
       return (
-        <div
-          className="w-fit min-h-full flex items-center justify-center cursor-pointer pr-2"
+        <button
+          type="button"
           onClick={handleBack}
+          className="w-9 h-9 rounded-full hover:bg-theme-secondary flex items-center justify-center text-theme-text transition-colors cursor-pointer"
+          aria-label="Kembali"
         >
-          <FaChevronLeft />
-        </div>
+          <MdArrowBack className="text-xl" />
+        </button>
       )
     }
   }
   return (
-    <div className="w-full h-fit flex flex-row gap-3 p-3 sm:p-4 md:p-5 bg-theme-surface text-theme-text shadow-sm transition-colors duration-300 border border-theme-border rounded-md">
+    <div className="shrink-0 min-h-16 flex items-center gap-3 px-4 py-3 bg-theme-surface border-b border-theme-border shadow-xs">
       {renderBackHandle()}
 
-      <span className="font-bold text-lg">{title}</span>
+      {icon && (
+        <div className="shrink-0 w-10 h-10 rounded-full bg-theme-accent-soft flex items-center justify-center text-theme-accent">
+          {icon}
+        </div>
+      )}
+
+      <div className="flex flex-col min-w-0 flex-1">
+        <span className="text-sm font-bold text-theme-text truncate">
+          {title}
+        </span>
+
+        {subtitle && (
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-theme-text-muted truncate">
+            {subtitle}
+          </span>
+        )}
+      </div>
     </div>
   )
 }

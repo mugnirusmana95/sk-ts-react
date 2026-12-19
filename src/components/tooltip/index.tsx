@@ -24,7 +24,7 @@ const Tooltip = ({ label, wFull, children, placement }: TTooltipProps) => {
 
   return (
     <>
-      <div ref={refs.setReference} {...getReferenceProps()} className={`p-0 m-0 ${wFull ? 'w-full' : 'w-fit'}`}>
+      <div ref={refs.setReference} {...getReferenceProps()} className={`p-0 m-0 ${wFull ? 'w-full' : 'w-fit'} h-fit`}>
         {children}
       </div>
       {isOpen && (

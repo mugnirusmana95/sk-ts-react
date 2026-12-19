@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router'
 import {
   CiHome,
+  CiGrid41,
   CiHeart,
   CiShoppingCart,
   CiReceipt,
@@ -9,7 +10,8 @@ import {
 
 const navigation = [
   { label: 'Home', icon: CiHome, path: '/menus' },
-  { label: 'Favorite', icon: CiHeart, path: '/favorite' },
+  { label: 'All Menus', icon: CiGrid41, path: '/all-menus' },
+  { label: 'Favorite', icon: CiHeart, path: '/favorite' }, //later show only user login
   { label: 'Keranjang', icon: CiShoppingCart, path: '/cart' },
   { label: 'Transaksi', icon: CiReceipt, path: '/transactions' },
   { label: 'Profile', icon: CiUser, path: '/profile' },

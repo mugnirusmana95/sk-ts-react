@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Html5Qrcode } from 'html5-qrcode'
 import { FaArrowsRotate } from 'react-icons/fa6'
@@ -58,6 +57,20 @@ const scannerStatusConfig: Record<
   },
 }
 
+const forceStopCameraTracks = () => {
+  const video = document.querySelector<HTMLVideoElement>('#qr-reader video')
+  const stream = video?.srcObject as MediaStream | null
+
+  if (stream) {
+    stream.getTracks().forEach((track) => {
+      track.stop()
+    })
+    if (video) {
+      video.srcObject = null
+    }
+  }
+}
+
 const QRScanner = ({ onScan }: QRScannerProps) => {
   const scannerRef = useRef<Html5Qrcode | null>(null)
   const onScanRef = useRef(onScan)
@@ -89,34 +102,34 @@ const QRScanner = ({ onScan }: QRScannerProps) => {
     return operation
   }, [])
 
-  const getScannerConfig = useCallback(() => ({
-    fps: 10,
-    qrbox: (viewfinderWidth: number, viewfinderHeight: number) => {
-      const size = Math.floor(
-        Math.min(viewfinderWidth, viewfinderHeight) * 0.75,
-      )
+  const getScannerConfig = useCallback(
+    () => ({
+      fps: 10,
+      qrbox: (viewfinderWidth: number, viewfinderHeight: number) => {
+        const size = Math.floor(
+          Math.min(viewfinderWidth, viewfinderHeight) * 0.75,
+        )
 
-      return {
-        width: size,
-        height: size,
-      }
-    },
-  }), [])
-
-  const showScannerError = useCallback(
-    (message: string, error: unknown) => {
-      if (!isMountedRef.current) return
-
-      setScannerStatus('error')
-
-      toast.error(message, {
-        id: 'qr-scanner-error',
-      })
-
-      console.error('Scanner error:', error)
-    },
+        return {
+          width: size,
+          height: size,
+        }
+      },
+    }),
     [],
   )
+
+  const showScannerError = useCallback((message: string, error: unknown) => {
+    if (!isMountedRef.current) return
+
+    setScannerStatus('error')
+
+    toast.error(message, {
+      id: 'qr-scanner-error',
+    })
+
+    console.error('Scanner error:', error)
+  }, [])
 
   const handleScan = useCallback((decodedText: string) => {
     if (hasScannedRef.current || !isMountedRef.current) return
@@ -134,6 +147,7 @@ const QRScanner = ({ onScan }: QRScannerProps) => {
           await scanner.stop()
         }
 
+        forceStopCameraTracks()
         hasScannedRef.current = false
 
         await scanner.start(
@@ -147,7 +161,7 @@ const QRScanner = ({ onScan }: QRScannerProps) => {
           if (scanner.isScanning) {
             await scanner.stop()
           }
-
+          forceStopCameraTracks()
           return
         }
 
@@ -233,11 +247,31 @@ const QRScanner = ({ onScan }: QRScannerProps) => {
 
   useEffect(() => {
     const scanner = new Html5Qrcode('qr-reader')
+    let isCancelled = false
 
     isMountedRef.current = true
     scannerRef.current = scanner
 
+    const stopAndClear = async () => {
+      try {
+        if (scanner.isScanning) {
+          await scanner.stop()
+        }
+      } catch (err) {
+        console.warn('Error stopping scanner:', err)
+      } finally {
+        forceStopCameraTracks()
+        try {
+          scanner.clear()
+        } catch {
+          // elemen DOM mungkin sudah terhapus saat unmount
+        }
+      }
+    }
+
     void enqueue(async () => {
+      if (isCancelled) return
+
       try {
         await scanner.start(
           { facingMode: 'environment' },
@@ -246,23 +280,22 @@ const QRScanner = ({ onScan }: QRScannerProps) => {
           () => { },
         )
 
-        if (!isMountedRef.current) {
-          if (scanner.isScanning) {
-            await scanner.stop()
-          }
-
-          scanner.clear()
+        if (isCancelled || !isMountedRef.current) {
+          await stopAndClear()
           return
         }
 
         setCamera('environment')
         setScannerStatus('scanning')
       } catch (error) {
-        showScannerError('Unable to initialize camera', error)
+        if (!isCancelled) {
+          showScannerError('Unable to initialize camera', error)
+        }
       }
     })
 
     return () => {
+      isCancelled = true
       isMountedRef.current = false
 
       if (flipTimeoutRef.current) {
@@ -274,25 +307,21 @@ const QRScanner = ({ onScan }: QRScannerProps) => {
         scannerRef.current = null
       }
 
-      void enqueue(async () => {
-        if (scanner.isScanning) {
-          await scanner.stop()
-        }
+      // Matikan stream seketika agar indikator kamera langsung mati
+      forceStopCameraTracks()
 
-        scanner.clear()
+      // Bersihkan state internal html5-qrcode lewat queue
+      void enqueue(async () => {
+        await stopAndClear()
       })
     }
   }, [enqueue, getScannerConfig, handleScan, showScannerError])
 
   useEffect(() => {
-    const video = document.querySelector<HTMLVideoElement>(
-      '#qr-reader video',
-    )
+    const video = document.querySelector<HTMLVideoElement>('#qr-reader video')
 
     if (video) {
-      video.style.transform = isFlipped
-        ? 'scaleX(-1)'
-        : 'scaleX(1)'
+      video.style.transform = isFlipped ? 'scaleX(-1)' : 'scaleX(1)'
     }
   }, [isFlipped])
 
@@ -305,13 +334,9 @@ const QRScanner = ({ onScan }: QRScannerProps) => {
       </div>
 
       <div className="flex w-full items-center justify-center gap-2">
-        <span className="text-sm text-gray-500">
-          Status:
-        </span>
+        <span className="text-sm text-gray-500">Status:</span>
 
-        <span
-          className={`text-sm font-semibold ${statusConfig.className}`}
-        >
+        <span className={`text-sm font-semibold ${statusConfig.className}`}>
           {statusConfig.label}
         </span>
       </div>
@@ -336,9 +361,7 @@ const QRScanner = ({ onScan }: QRScannerProps) => {
                 <span>Switch Camera</span>
                 <FaArrowsRotate
                   className={
-                    scannerStatus === 'switching-camera'
-                      ? 'animate-spin'
-                      : ''
+                    scannerStatus === 'switching-camera' ? 'animate-spin' : ''
                   }
                 />
               </div>

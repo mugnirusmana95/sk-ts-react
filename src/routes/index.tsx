@@ -1,5 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 
+import NotFoundPage from '~/pages/errors/notFound'
+
 import PublicLayout from '~/routes/layouts/public'
 import AuthLayout from '~/routes/layouts/auth'
 import UnauthLayout from '~/routes/layouts/unauth'
@@ -21,4 +23,17 @@ export const routes = createBrowserRouter([
     element: <UnauthLayout />,
     children: unauthRoute.map((item) => item),
   },
+  {
+    element: <PublicLayout />,
+    children: [
+      {
+        path: '*',
+        element: (
+          <div className="flex items-center justify-center h-full">
+            <NotFoundPage />
+          </div>
+        ),
+      },
+    ],
+  }
 ])

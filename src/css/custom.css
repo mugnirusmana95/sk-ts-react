@@ -9,3 +9,174 @@
   height: 100% !important;
   object-fit: cover !important;
 }
+
+/* ===== Wrapper Reset (hilangkan garis sisa di bawah input) ===== */
+.react-datepicker-wrapper,
+.react-datepicker__input-container {
+  display: block;
+  width: 100%;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+}
+
+/* ===== Custom Tema react-datepicker (otomatis ikut data-theme & data-mode) ===== */
+.react-datepicker {
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-main) !important;
+  border-radius: 0.75rem !important;
+  color: var(--text-main) !important;
+  font-family: inherit !important;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+}
+
+.react-datepicker__header {
+  background-color: var(--bg-main) !important;
+  border-bottom: 1px solid var(--border-main) !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker-time__header,
+.react-datepicker-year-header {
+  color: var(--text-main) !important;
+}
+
+.react-datepicker__day-name,
+.react-datepicker__time-name {
+  color: var(--text-muted) !important;
+}
+
+.react-datepicker__day,
+.react-datepicker__month-text,
+.react-datepicker__quarter-text,
+.react-datepicker__year-text,
+.react-datepicker__time-list-item {
+  color: var(--text-main) !important;
+  border-radius: 0.5rem !important;
+}
+
+.react-datepicker__day--outside-month {
+  color: var(--text-muted) !important;
+  opacity: 0.6;
+}
+
+/* Hover */
+.react-datepicker__day:hover,
+.react-datepicker__year-text:hover,
+.react-datepicker__month-text:hover,
+.react-datepicker__quarter-text:hover,
+.react-datepicker__time-list-item:hover {
+  background-color: var(--bg-hover) !important;
+  color: var(--text-main) !important;
+}
+
+/* Hari ini (today) */
+.react-datepicker__day--today {
+  font-weight: 700;
+  color: var(--accent-main) !important;
+  background-color: var(--accent-soft) !important;
+}
+
+/* Fokus keyboard (otomatis aman di light & dark mode) */
+.react-datepicker__day--keyboard-selected,
+.react-datepicker__month-text--keyboard-selected,
+.react-datepicker__quarter-text--keyboard-selected,
+.react-datepicker__year-text--keyboard-selected {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent-main) !important;
+  font-weight: 600;
+}
+
+/* Tanggal / item yang dipilih (selected) */
+.react-datepicker__day--selected,
+.react-datepicker__day--selected:hover,
+.react-datepicker__year-text--selected,
+.react-datepicker__year-text--selected:hover,
+.react-datepicker__month-text--selected,
+.react-datepicker__month-text--selected:hover,
+.react-datepicker__quarter-text--selected,
+.react-datepicker__time-list-item--selected,
+.react-datepicker__time-list-item--selected:hover {
+  background-color: var(--accent-main) !important;
+  color: var(--text-on-accent) !important;
+  font-weight: 600;
+}
+
+/* Panah navigasi bulan/tahun */
+.react-datepicker__navigation-icon::before {
+  border-color: var(--text-secondary) !important;
+}
+
+.react-datepicker__navigation:hover *::before {
+  border-color: var(--accent-main) !important;
+}
+
+.react-datepicker__triangle {
+  display: none;
+}
+
+/* Area time picker */
+.react-datepicker__time-container {
+  border-left: 1px solid var(--border-main) !important;
+}
+
+.react-datepicker__time-container .react-datepicker__time {
+  background-color: var(--bg-surface) !important;
+}
+
+/* Dropdown Tahun & Bulan di header */
+.react-datepicker__month-select,
+.react-datepicker__year-select {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-main) !important;
+  border-radius: 0.375rem;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.react-datepicker__month-select:focus,
+.react-datepicker__year-select:focus {
+  border-color: var(--accent-main) !important;
+}
+
+/* Fix warna list option di dalam dropdown (agar tidak putih polos di dark mode) */
+.react-datepicker__month-select option,
+.react-datepicker__year-select option {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+}
+
+/* Beritahu browser agar UI native (seperti popup select & scrollbar) ikut dark/light mode */
+[data-mode="light"] .react-datepicker__month-select,
+[data-mode="light"] .react-datepicker__year-select {
+  color-scheme: light;
+}
+
+[data-mode="dark"] .react-datepicker__month-select,
+[data-mode="dark"] .react-datepicker__year-select {
+  color-scheme: dark;
+}
+
+/* ===== Disabled Date (melebihi maxDate / kurang dari minDate) ===== */
+.react-datepicker__day--disabled,
+.react-datepicker__month-text--disabled,
+.react-datepicker__quarter-text--disabled,
+.react-datepicker__year-text--disabled,
+.react-datepicker__time-list-item--disabled {
+  color: var(--text-muted) !important;
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+}
+
+.react-datepicker__day--disabled:hover,
+.react-datepicker__month-text--disabled:hover,
+.react-datepicker__quarter-text--disabled:hover,
+.react-datepicker__year-text--disabled:hover,
+.react-datepicker__time-list-item--disabled:hover {
+  background-color: transparent !important;
+  color: var(--text-muted) !important;
+}

@@ -57,7 +57,10 @@ const UserAuthPage = () => {
 
   return (
     <div className="w-full flex flex-col gap-3 md:gap-5">
-      <PublicHeader title="Formulir Pelanggan" />
+      <PublicHeader
+        title="Formulir Pelanggan"
+        subtitle={'Isi data diri pelanggan'}
+      />
 
       <div className="w-full flex-1 min-h-0 flex flex-col gap-3 md:gap-5 overflow-y-auto no-scrollbar pb-10">
         <Card>

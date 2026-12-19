@@ -11,9 +11,12 @@ const ScanQrPage = () => {
 
   return (
     <div className="w-full h-dvh flex flex-col gap-3 md:gap-5">
-      <PublicHeader title="Scan QR Code" />
+      <PublicHeader
+        title="Scan QR Code"
+        subtitle={<>Pindah QR code yang tersedia</>}
+      />
 
-      <div className="w-full flex-1 min-h-0 flex flex-col gap-3 md:gap-5 overflow-y-auto no-scrollbar pb-10">
+      <div className="w-full flex-1 min-h-0 flex flex-col gap-3 p-3 md:p-5 md:gap-5 overflow-y-auto no-scrollbar pb-10">
         <Card>
           <div className="h-80 md:h-97 lg:h-120">
             <QrScanner onScan={handleScan} />

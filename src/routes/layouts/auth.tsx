@@ -28,7 +28,7 @@ const AuthLayout = () => {
 
   return (
     <div className="w-full flex flex-col items-center justify-center bg-theme-main font-quicksand relative isolate">
-      <div className="w-full md:w-150 h-screen p-3 md:p-5 z-10 relative overflow-y-hidden">
+      <div className="w-full md:w-150 h-screen z-10 relative overflow-y-hidden">
         <Outlet />
 
         <BottomNavigation />
@@ -43,7 +43,7 @@ const AuthLayout = () => {
       <div className="w-150 h-150 rounded-full duration-300 fixed -left-75 -bottom-75 opacity-10 bg-theme-other z-5" />
       <div className="w-150 h-150 rounded-full duration-300 fixed -left-40 -bottom-100 opacity-10 bg-theme-other z-5" />
 
-      <Themebar top={'top-15'} />
+      <Themebar top={'top-0'} />
     </div>
   )
 }
