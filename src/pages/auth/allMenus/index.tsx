@@ -1,5 +1,6 @@
 import { useState, useMemo, useRef } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
+import { useNavigate } from 'react-router'
 
 import { CiGrid32, CiCircleList } from 'react-icons/ci'
 
@@ -89,6 +90,8 @@ const sortOptions: SortOptionItem[] = [
 ]
 
 const AllMenusPage = () => {
+  const navigate = useNavigate()
+
   const [openFilter, setOpenFilter] = useState<boolean>(false)
   const [layout, setLayout] = useState<'grid' | 'vertical'>('grid')
 
@@ -202,7 +205,7 @@ const AllMenusPage = () => {
 
   const renderFilter = () => {
     return (
-      <div className="w-full flex flex-row px-3 md:px-5 gap-3 md:gap-5">
+      <div className="w-full flex flex-row gap-3 md:gap-5 my-3">
         <Accordion title="Filter Menu" open={openFilter} onOpenChange={() => setOpenFilter(!openFilter)}>
           <FormProvider {...form}>
             <form
@@ -355,7 +358,7 @@ const AllMenusPage = () => {
   }
 
   return (
-    <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
+    <div className="w-full h-dvh flex flex-col">
       <PublicHeader title="Daftar Menu" subtitle="Daftar Semua Menu" hideBack />
 
       {renderFilter()}
@@ -363,10 +366,10 @@ const AllMenusPage = () => {
       {renderResultFilter()}
 
       <div
-        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto thin-scrollbar px-3 md:px-5 pb-3 md:pb-5"
+        className="w-full flex-1 min-h-0 flex flex-col gap-6 md:gap-8 overflow-y-auto thin-scrollbar pb-24"
         ref={contentRef}
       >
-        <MenuGroupDisplay title="" layout={layout} menus={menus} isLoading={false} />
+        <MenuGroupDisplay title="" layout={layout} menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
       </div>
     </div>
   )

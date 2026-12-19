@@ -44,7 +44,7 @@ const ProfilePage = () => {
       : '-'
 
   return (
-    <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
+    <div className="w-full h-dvh flex flex-col">
       <PublicHeader
         title="Profile"
         subtitle={(<>Informasi Data Pelanggan</>
@@ -52,8 +52,8 @@ const ProfilePage = () => {
         hideBack
       />
 
-      <div className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar px-3 md:px-5 pb-3 md:pb-5">
-        <Card>
+      <div className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar pb-28">
+        <Card rounded="rounded-bl-md rounded-br-md" border="border-r border-l border-b">
           <div className="flex flex-col items-center text-center py-4 gap-3">
             <div className="w-20 h-20 rounded-full bg-theme-accent-soft border-2 border-theme-accent/20 flex items-center justify-center shadow-sm">
               {isPending ? (

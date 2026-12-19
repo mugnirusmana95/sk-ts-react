@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router'
+
 import PublicHeader from '~/components/header/public'
 import Banner from '~/components/banner'
 import MenuGroupDisplay from '~/components/menuGroupDisplay'
@@ -63,8 +65,10 @@ const dummyBanners = [
 ]
 
 const MenusPage = () => {
+  const navigate = useNavigate()
+
   return (
-    <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
+    <div className="w-full h-dvh flex flex-col">
       <PublicHeader
         title="Menu Pilihan"
         subtitle={(
@@ -75,23 +79,25 @@ const MenusPage = () => {
         hideBack
       />
 
-      <div className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar px-3 md:px-5 pb-3 md:pb-5">
-        <Banner banners={dummyBanners} autoPlayInterval={3000} />
+      <div className="w-full flex-1 min-h-0 flex flex-col gap-6 md:gap-8 overflow-y-auto thin-scrollbar pb-28">
+        <div className="w-full pt-3">
+          <Banner banners={dummyBanners} autoPlayInterval={3000} />
+        </div>
 
-        <MenuGroupDisplay title="Tampilan Horizontal" subtitle="Subtitle Tampilan Horizontal" layout="horizontal" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Vertical" subtitle="Subtitle Tampilan Vertical" layout="vertical" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Grid" subtitle="Subtitle Tampilan Grid" layout="grid" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Two Rows" subtitle="Subtitle Tampilan Two Row" layout="twoRows" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Featured" subtitle="Subtitle Tampilan Featured" layout="featured" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Hero" subtitle="Subtitle Tampilan Hero" layout="hero" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Compact" subtitle="Subtitle Tampilan Compact" layout="compact" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Ranking" subtitle="Subtitle Tampilan Ranking" layout="ranking" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Spotlight" subtitle="Subtitle Tampilan Spotlight" layout="spotlight" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Numbered List" subtitle="Subtitle Tampilan Numbered List" layout="numberedList" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Pills" subtitle="Subtitle Tampilan Pills" layout="pills" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Editorial Grid" subtitle="Subtitle Tampilan Editorial Grid" layout="editorialGrid" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Editorial Scroll" subtitle="Subtitle Tampilan Editorial Scroll" layout="editorialScroll" menus={menus} isLoading={false} />
-        <MenuGroupDisplay title="Tampilan Menu Book" subtitle="Subtitle Tampilan Menu Book" layout="menuBook" menus={menus} isLoading={false} />
+        <MenuGroupDisplay title="Tampilan Horizontal" subtitle="Subtitle Tampilan Horizontal" layout="horizontal" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Vertical" subtitle="Subtitle Tampilan Vertical" layout="vertical" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Grid" subtitle="Subtitle Tampilan Grid" layout="grid" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Two Rows" subtitle="Subtitle Tampilan Two Row" layout="twoRows" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Featured" subtitle="Subtitle Tampilan Featured" layout="featured" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Hero" subtitle="Subtitle Tampilan Hero" layout="hero" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Compact" subtitle="Subtitle Tampilan Compact" layout="compact" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Ranking" subtitle="Subtitle Tampilan Ranking" layout="ranking" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Spotlight" subtitle="Subtitle Tampilan Spotlight" layout="spotlight" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Numbered List" subtitle="Subtitle Tampilan Numbered List" layout="numberedList" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Pills" subtitle="Subtitle Tampilan Pills" layout="pills" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Editorial Grid" subtitle="Subtitle Tampilan Editorial Grid" layout="editorialGrid" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Editorial Scroll" subtitle="Subtitle Tampilan Editorial Scroll" layout="editorialScroll" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
+        <MenuGroupDisplay title="Tampilan Menu Book" subtitle="Subtitle Tampilan Menu Book" layout="menuBook" menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
       </div>
     </div>
   )

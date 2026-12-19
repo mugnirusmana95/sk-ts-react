@@ -144,7 +144,7 @@ const MenuGroupDisplay = ({
     totalReview: item.rating?.review,
     isFavorite: item.isFavorite,
     onToggleFavorite: () => onToggleFavorite?.(item.id),
-    onAdd: () => onAdd?.(item.id),
+    onAdd: () => onAdd?.(item?.id),
     hideFavorite
   })
 

@@ -214,7 +214,7 @@ const PavoritePage = () => {
 
   const renderFilter = () => {
     return (
-      <div className="w-full flex flex-row px-3 md:px-5 gap-3 md:gap-5">
+      <div className="w-full flex flex-row my-3 gap-3 md:gap-5">
         <Accordion title="Filter Favorite" open={openFilter} onOpenChange={() => setOpenFilter(!openFilter)}>
           <FormProvider {...form}>
             <form
@@ -355,13 +355,13 @@ const PavoritePage = () => {
   }
 
   return (
-    <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
+    <div className="w-full h-dvh flex flex-col">
       <PublicHeader title="Favorite" subtitle="Daftar menu yang adna sukai" hideBack />
 
       {menus.length > 0 && renderFilter()}
 
       {showResultFilter && (
-        <div className="w-full px-3 md:px-5 flex flex-wrap items-center gap-1.5">
+        <div className="w-full flex flex-wrap items-center gap-1.5 mb-3">
           <span>Result:</span>
           {formSearch && (
             <Badge className="cursor-pointer" onClick={() => clearSingleFilter('search')}>
@@ -403,11 +403,11 @@ const PavoritePage = () => {
       )}
 
       <div
-        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto thin-scrollbar px-3 md:px-5 pb-3 md:pb-5"
+        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto thin-scrollbar pb-28"
         ref={contentRef}
       >
         {menus.length > 0 ? (
-          <MenuGroupDisplay title="" layout={layout} menus={menus} isLoading={false} />
+          <MenuGroupDisplay title="" layout={layout} menus={menus} isLoading={false} onAdd={(item) => navigate(`/menu-detail/${item}`)} />
         ) : renderNull()}
       </div>
     </div>

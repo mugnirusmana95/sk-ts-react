@@ -49,7 +49,7 @@ const BottomNavigation = () => {
   }
 
   return (
-    <div className="fixed bottom-0 left-1/2 z-50 w-full -translate-x-1/2 px-3 md:w-150 md:px-5">
+    <div className="fixed bottom-0 left-1/2 z-50 w-full -translate-x-1/2 md:w-150">
       <div className="flex h-16 w-full flex-row rounded-t-2xl border border-theme-border bg-theme-surface">
         {navigation.map(({ label, icon: Icon, path, badge, type }) => (
           <NavLink
