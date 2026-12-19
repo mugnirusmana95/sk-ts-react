@@ -403,7 +403,7 @@ const PavoritePage = () => {
       )}
 
       <div
-        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto thin-scrollbar px-3 md:px-5 p-3 md:pb-5"
+        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto thin-scrollbar px-3 md:px-5 pb-3 md:pb-5"
         ref={contentRef}
       >
         {menus.length > 0 ? (

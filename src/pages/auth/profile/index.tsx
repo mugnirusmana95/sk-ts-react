@@ -52,7 +52,7 @@ const ProfilePage = () => {
         hideBack
       />
 
-      <div className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar p-3 md:p-5">
+      <div className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar px-3 md:px-5 pb-3 md:pb-5">
         <Card>
           <div className="flex flex-col items-center text-center py-4 gap-3">
             <div className="w-20 h-20 rounded-full bg-theme-accent-soft border-2 border-theme-accent/20 flex items-center justify-center shadow-sm">
@@ -125,7 +125,6 @@ const ProfilePage = () => {
                     <IoChatboxOutline className="text-sm" />
                     <span>Chat Room</span>
 
-                    {/* Dot indikator chat baru */}
                     <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500 ring-2 ring-theme-surface" />

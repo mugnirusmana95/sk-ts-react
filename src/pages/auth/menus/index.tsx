@@ -1,4 +1,5 @@
 import PublicHeader from '~/components/header/public'
+import Banner from '~/components/banner'
 import MenuGroupDisplay from '~/components/menuGroupDisplay'
 
 type MenuItem = {
@@ -55,6 +56,12 @@ const menus: MenuItem[] = [
   }
 ]
 
+const dummyBanners = [
+  { id: 'banner-1', actionRoute: '/menus', fileId: 'file-1' },
+  { id: 'banner-2', actionRoute: '/favorite', fileId: 'file-2' },
+  { id: 'banner-3', actionRoute: '', fileId: 'file-3' }
+]
+
 const MenusPage = () => {
   return (
     <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
@@ -68,7 +75,9 @@ const MenusPage = () => {
         hideBack
       />
 
-      <div className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar p-3 md:p-5">
+      <div className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar px-3 md:px-5 pb-3 md:pb-5">
+        <Banner banners={dummyBanners} autoPlayInterval={3000} />
+
         <MenuGroupDisplay title="Tampilan Horizontal" subtitle="Subtitle Tampilan Horizontal" layout="horizontal" menus={menus} isLoading={false} />
         <MenuGroupDisplay title="Tampilan Vertical" subtitle="Subtitle Tampilan Vertical" layout="vertical" menus={menus} isLoading={false} />
         <MenuGroupDisplay title="Tampilan Grid" subtitle="Subtitle Tampilan Grid" layout="grid" menus={menus} isLoading={false} />

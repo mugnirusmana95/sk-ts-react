@@ -19,7 +19,7 @@ const HomePage = () => {
         hideBack
       />
 
-      <div className="w-full flex-1 min-h-0 flex flex-col p-3 md:p-5 gap-3 md:gap-5 overflow-y-auto no-scrollbar pb-10">
+      <div className="w-full flex-1 min-h-0 flex flex-col px-3 md:p-5 gap-3 md:gap-5 overflow-y-auto no-scrollbar pb-5 md:pb-10">
         <Card variant='theme'>
           <div className="w-full flex flex-col gap-3 md:gap-5">
             <div className="w-full flex flex-row gap-3 md:gap-5">
