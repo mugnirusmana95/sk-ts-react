@@ -19,6 +19,7 @@ type FormSliderProps = {
   formatValue?: (value: number) => ReactNode
   formatMark?: (mark: number) => ReactNode
   className?: string
+  badge?: string
 }
 
 const getDecimalPlaces = (num: number) => {
@@ -44,7 +45,8 @@ const BaseSlider = ({
   marks,
   formatValue,
   formatMark,
-  className
+  className,
+  badge,
 }: FormSliderProps) => {
   const id = customId ?? name
   const decimals = getDecimalPlaces(step)
@@ -64,7 +66,6 @@ const BaseSlider = ({
 
   return (
     <div className={`flex flex-col gap-2 ${className ?? ''}`}>
-      {/* Header Label + Nilai Aktif */}
       {(label || formatValue !== undefined || true) && (
         <div className="flex items-center justify-between gap-2">
           {label ? (
@@ -85,7 +86,7 @@ const BaseSlider = ({
               : 'bg-theme-accent-soft text-theme-accent'
               }`}
           >
-            {displayValue}
+            {badge}{displayValue}
           </div>
         </div>
       )}

@@ -3,6 +3,8 @@ import { useForm, FormProvider } from 'react-hook-form'
 
 import { CiGrid32, CiCircleList } from 'react-icons/ci'
 
+import { formatNumber } from '~/lib/number'
+
 import { type TAllMenuFilterSchema } from '~/validators/allMenuFilter'
 
 import PublicHeader from '~/components/header/public'
@@ -24,6 +26,7 @@ type MenuItem = {
     value: string
     review: string
   }
+  isFavorite?: boolean
   basePrice: number
   realPrice: number
 }
@@ -42,6 +45,7 @@ const menus: MenuItem[] = [
       value: '4.8',
       review: '2.2K'
     },
+    isFavorite: true,
     basePrice: 25000,
     realPrice: 20000
   },
@@ -142,14 +146,20 @@ const AllMenusPage = () => {
   const onFilter = () => {
     const data = form.getValues()
     console.log('data ', data)
-    setOpenFilter(false)
-    scrollToTop()
+
+    setTimeout(() => {
+      setOpenFilter(false)
+      scrollToTop()
+    }, 300)
   }
 
   const onReset = () => {
-    setOpenFilter(false)
     form.reset()
-    scrollToTop()
+
+    setTimeout(() => {
+      setOpenFilter(false)
+      scrollToTop()
+    }, 300)
   }
 
   const onSelectCategory = (value: string) => {
@@ -190,10 +200,8 @@ const AllMenusPage = () => {
     setTimeout(() => onFilter(), 300)
   }
 
-  return (
-    <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
-      <PublicHeader title="Daftar Menu" subtitle="Daftar Semua Menu" hideBack />
-
+  const renderFilter = () => {
+    return (
       <div className="w-full flex flex-row px-3 md:px-5 gap-3 md:gap-5">
         <Accordion title="Filter Menu" open={openFilter} onOpenChange={() => setOpenFilter(!openFilter)}>
           <FormProvider {...form}>
@@ -216,10 +224,12 @@ const AllMenusPage = () => {
                   <div className="w-full">
                     <FormSlider
                       name="startPrice"
-                      label="min"
+                      label="Min"
                       min={0}
                       max={100000}
                       step={1000}
+                      badge={'Rp'}
+                      formatValue={(value) => formatNumber(value)}
                       onChange={(value: number) => {
                         if (value >= Number(formEndPrice)) {
                           form.setValue('endPrice', value)
@@ -231,10 +241,12 @@ const AllMenusPage = () => {
                   <div className="w-full">
                     <FormSlider
                       name="endPrice"
-                      label="max"
+                      label="Max"
                       min={0}
                       max={100000}
                       step={1000}
+                      badge={'Rp'}
+                      formatValue={(value) => formatNumber(value)}
                       onChange={(value: number) => {
                         if (value <= Number(formStartPrice)) {
                           form.setValue('startPrice', value)
@@ -294,8 +306,12 @@ const AllMenusPage = () => {
           </div>
         </Tooltip>
       </div>
+    )
+  }
 
-      {showResultFilter && (
+  const renderResultFilter = () => {
+    if (showResultFilter) {
+      return (
         <div className="w-full px-3 md:px-5 flex flex-wrap items-center gap-1.5">
           <span>Result:</span>
           {formSearch && (
@@ -310,12 +326,12 @@ const AllMenusPage = () => {
           )}
           {Number(formStartPrice) > 0 && (
             <Badge className="cursor-pointer" onClick={() => clearSingleFilter('startPrice')}>
-              Min Price: {formStartPrice} X
+              Min Price: Rp{formatNumber(formStartPrice)} X
             </Badge>
           )}
           {Number(formEndPrice) > 0 && (
             <Badge className="cursor-pointer" onClick={() => clearSingleFilter('endPrice')}>
-              Max Price: {formEndPrice} X
+              Max Price: Rp{formatNumber(formEndPrice)} X
             </Badge>
           )}
           {formCategories.length > 0 &&
@@ -334,7 +350,17 @@ const AllMenusPage = () => {
             </Badge>
           )}
         </div>
-      )}
+      )
+    }
+  }
+
+  return (
+    <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
+      <PublicHeader title="Daftar Menu" subtitle="Daftar Semua Menu" hideBack />
+
+      {renderFilter()}
+
+      {renderResultFilter()}
 
       <div
         className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto thin-scrollbar px-3 md:px-5 p-3 md:pb-5"

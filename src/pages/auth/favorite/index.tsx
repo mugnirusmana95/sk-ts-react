@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router'
 
 import { CiGrid32, CiCircleList, CiHeart } from 'react-icons/ci'
 
+import { formatNumber } from '~/lib/number'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { favoriteFilterSchema, type TFavoriteFilterSchema } from '~/validators/favoriteFilter'
 
@@ -36,7 +38,47 @@ type SortOptionItem = {
   label: string
 }
 
-const menus: MenuItem[] = []
+const menus: MenuItem[] = [
+  {
+    id: 'uuid-1',
+    fileId: 'uuid-1',
+    name: 'Nasi Goreng Spesial Jawa Selatan',
+    rating: {
+      value: '4.8',
+      review: '2.2K'
+    },
+    basePrice: 25000,
+    realPrice: 20000
+  },
+  {
+    id: 'uuid-2',
+    fileId: 'uuid-2',
+    name: 'Mie Goreng Jawa',
+    basePrice: 18000,
+    realPrice: 15000
+  },
+  {
+    id: 'uuid-3',
+    fileId: 'uuid-3',
+    name: 'Ayam Bakar Madu',
+    basePrice: 30000,
+    realPrice: 30000
+  },
+  {
+    id: 'uuid-4',
+    fileId: 'uuid-4',
+    name: 'Soto Ayam',
+    basePrice: 20000,
+    realPrice: 17000
+  },
+  {
+    id: 'uuid-5',
+    fileId: 'uuid-5',
+    name: 'Es Teh Manis',
+    basePrice: 8000,
+    realPrice: 8000
+  }
+]
 
 const categoryList: string[] = ['Makanan', 'Minuman', 'Desert', 'bakery', 'Snack']
 
@@ -194,10 +236,12 @@ const PavoritePage = () => {
                   <div className="w-full">
                     <FormSlider
                       name="startPrice"
-                      label="min"
+                      label="Min"
                       min={0}
                       max={100000}
                       step={1000}
+                      badge={'Rp'}
+                      formatValue={(value) => formatNumber(value)}
                       onChange={(value: number) => {
                         if (value >= Number(formEndPrice)) {
                           form.setValue('endPrice', value)
@@ -209,10 +253,12 @@ const PavoritePage = () => {
                   <div className="w-full">
                     <FormSlider
                       name="endPrice"
-                      label="max"
+                      label="Max"
                       min={0}
                       max={100000}
                       step={1000}
+                      badge={'Rp'}
+                      formatValue={(value) => formatNumber(value)}
                       onChange={(value: number) => {
                         if (value <= Number(formStartPrice)) {
                           form.setValue('startPrice', value)
@@ -329,12 +375,12 @@ const PavoritePage = () => {
           )}
           {Number(formStartPrice) > 0 && (
             <Badge className="cursor-pointer" onClick={() => clearSingleFilter('startPrice')}>
-              Min Price: {formStartPrice} X
+              Min Price: Rp{formatNumber(formStartPrice)} X
             </Badge>
           )}
           {Number(formEndPrice) > 0 && (
             <Badge className="cursor-pointer" onClick={() => clearSingleFilter('endPrice')}>
-              Max Price: {formEndPrice} X
+              Max Price: Rp{formatNumber(formEndPrice)} X
             </Badge>
           )}
           {formCategories.length > 0 &&

@@ -21,6 +21,7 @@ type MenuItem = {
   name: string
   fileId: string
   rating?: { value: string; review: string }
+  isFavorite?: boolean
   basePrice: number
   realPrice: number
 }
@@ -36,6 +37,8 @@ type Props = {
   layout?: MenuGroupLayout
   menus: MenuItem[]
   onAdd?: (id: string) => void
+  onToggleFavorite?: (id: string) => void
+  hideFavorite?: boolean,
 }
 
 /* Skeleton sederhana yang menyesuaikan bentuk tiap variant SingleMenu */
@@ -128,7 +131,9 @@ const MenuGroupDisplay = ({
   subtitle,
   layout = 'horizontal',
   menus,
-  onAdd
+  onAdd,
+  onToggleFavorite,
+  hideFavorite = false,
 }: Props) => {
   const toProps = (item: MenuItem) => ({
     fileId: item.fileId,
@@ -137,7 +142,10 @@ const MenuGroupDisplay = ({
     realPrice: item.realPrice,
     rating: item.rating?.value,
     totalReview: item.rating?.review,
-    onAdd: () => onAdd?.(item.id)
+    isFavorite: item.isFavorite,
+    onToggleFavorite: () => onToggleFavorite?.(item.id),
+    onAdd: () => onAdd?.(item.id),
+    hideFavorite
   })
 
   // Susun daftar item berdasarkan kondisi isLoading & menus.length

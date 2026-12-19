@@ -2,8 +2,9 @@ import { useMemo } from 'react'
 
 import Button from '~/components/button'
 import { RiStarSFill } from 'react-icons/ri'
+import { IoHeart, IoHeartOutline } from 'react-icons/io5'
 
-export type MenuCardProps = {
+export type SingleMenuProps = {
   name: string
   fileId: string
   basePrice: number
@@ -14,13 +15,49 @@ export type MenuCardProps = {
   minimal?: boolean
   imageClassName?: string
   rank?: number
+  isFavorite?: boolean
+  onToggleFavorite?: () => void
   onAdd?: () => void
+  hideFavorite?: boolean
 }
 
 const formatPrice = (price: number) =>
   `Rp${price.toLocaleString('id-ID')}`
 
-const MenuCard = ({
+type FavoriteButtonProps = {
+  isFavorite?: boolean
+  onClick?: () => void
+  className?: string
+  iconClassName?: string
+}
+
+const FavoriteButton = ({
+  isFavorite = false,
+  onClick,
+  className = '',
+  iconClassName = 'text-base'
+}: FavoriteButtonProps) => (
+  <button
+    type="button"
+    aria-label={isFavorite ? 'Hapus dari favorite' : 'Tambah ke favorite'}
+    onClick={(e) => {
+      e.stopPropagation()
+      onClick?.()
+    }}
+    className={`shrink-0 flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer ${isFavorite
+      ? 'text-theme-accent'
+      : 'text-theme-text-muted hover:text-theme-accent'
+      } ${className}`}
+  >
+    {isFavorite ? (
+      <IoHeart className={iconClassName} />
+    ) : (
+      <IoHeartOutline className={iconClassName} />
+    )}
+  </button>
+)
+
+const SingleMenu = ({
   name,
   fileId,
   basePrice,
@@ -31,8 +68,11 @@ const MenuCard = ({
   minimal,
   imageClassName,
   rank,
-  onAdd
-}: MenuCardProps) => {
+  isFavorite = false,
+  onToggleFavorite,
+  onAdd,
+  hideFavorite
+}: SingleMenuProps) => {
   const hasDiscount = basePrice > realPrice
   const hasReview = totalReview !== '0'
 
@@ -46,7 +86,7 @@ const MenuCard = ({
 
   if (layout === 'pill') {
     return (
-      <div className="h-full flex items-center gap-3 p-1.5 pr-2.5 rounded-full border border-theme-border bg-theme-surface shadow-sm">
+      <div className="h-full flex items-center gap-2 p-1.5 pr-2.5 rounded-full border border-theme-border bg-theme-surface shadow-sm">
         <div
           className={`shrink-0 bg-theme-secondary rounded-full overflow-hidden ${imageClassName ?? 'w-12 h-12'}`}
         >
@@ -66,6 +106,12 @@ const MenuCard = ({
             {formatPrice(realPrice)}
           </span>
         </div>
+
+        {!hideFavorite && <FavoriteButton
+          isFavorite={isFavorite}
+          onClick={onToggleFavorite}
+          className="w-7 h-7 hover:bg-theme-hover"
+        />}
 
         <div className="min-w-8">
           <Button
@@ -97,6 +143,13 @@ const MenuCard = ({
               -{discount}%
             </span>
           )}
+
+          {!hideFavorite && <FavoriteButton
+            isFavorite={isFavorite}
+            onClick={onToggleFavorite}
+            className="absolute top-2.5 right-2.5 w-8 h-8 bg-theme-surface/80 backdrop-blur-sm border border-theme-border shadow-sm"
+            iconClassName="text-lg"
+          />}
 
           <div className="w-full p-2">
             <Button
@@ -181,13 +234,21 @@ const MenuCard = ({
           </div>
         </div>
 
-        <div className="min-w-11">
-          <Button
-            label="+"
-            onClick={onAdd}
-            isWidthFull
-            className="shrink-0 w-9 h-9 min-w-0! p-0!"
-          />
+        <div className="flex items-center gap-1.5">
+          {!hideFavorite && <FavoriteButton
+            isFavorite={isFavorite}
+            onClick={onToggleFavorite}
+            className="w-8 h-8 hover:bg-theme-hover"
+            iconClassName="text-lg"
+          />}
+          <div className="min-w-9">
+            <Button
+              label="+"
+              onClick={onAdd}
+              isWidthFull
+              className="shrink-0 w-9 h-9 min-w-0! p-0!"
+            />
+          </div>
         </div>
       </div>
     )
@@ -223,13 +284,21 @@ const MenuCard = ({
           </div>
         </div>
 
-        <div className="min-w-8">
-          <Button
-            label="+"
-            onClick={onAdd}
-            isWidthFull
-            className="shrink-0 w-8 h-8 min-w-0! p-0! rounded-full!"
-          />
+        <div className="flex items-center gap-1.5">
+          {!hideFavorite && <FavoriteButton
+            isFavorite={isFavorite}
+            onClick={onToggleFavorite}
+            className="w-8 h-8 hover:bg-theme-hover"
+            iconClassName="text-lg"
+          />}
+          <div className="min-w-8">
+            <Button
+              label="+"
+              onClick={onAdd}
+              isWidthFull
+              className="shrink-0 w-8 h-8 min-w-0! p-0! rounded-full!"
+            />
+          </div>
         </div>
       </div>
     )
@@ -252,6 +321,13 @@ const MenuCard = ({
             -{discount}%
           </span>
         )}
+
+        {!hideFavorite && <FavoriteButton
+          isFavorite={isFavorite}
+          onClick={onToggleFavorite}
+          className="absolute top-2 right-2 w-8 h-8 bg-black/40 backdrop-blur-sm text-white hover:bg-black/60"
+          iconClassName="text-lg"
+        />}
 
         <div className="absolute inset-x-0 bottom-0 p-3 pt-12 flex items-end justify-between gap-3 bg-linear-to-t from-black/80 to-transparent">
           <div className="min-w-0 flex flex-col gap-0.5">
@@ -299,7 +375,7 @@ const MenuCard = ({
     >
       <div
         className={`
-          shrink-0 bg-theme-secondary
+          relative shrink-0 bg-theme-secondary
           overflow-hidden
           ${imageClassName ?? (isVertical ? 'w-full h-40' : 'w-24 h-24')}
           ${isVertical ? '' : 'rounded-lg'}
@@ -311,6 +387,15 @@ const MenuCard = ({
           loading="lazy"
           className="block w-full h-full object-cover"
         />
+
+        {isVertical && !hideFavorite && (
+          <FavoriteButton
+            isFavorite={isFavorite}
+            onClick={onToggleFavorite}
+            className="absolute top-2 right-2 w-8 h-8 bg-theme-surface/80 backdrop-blur-sm border border-theme-border shadow-sm"
+            iconClassName="text-lg"
+          />
+        )}
       </div>
 
       <div
@@ -319,14 +404,25 @@ const MenuCard = ({
           ${isVertical ? 'flex-1 p-3' : 'flex-1 justify-end items-start'}
         `}
       >
-        <span
-          className={`
-            font-bold text-sm leading-5 text-theme-text line-clamp-2
-            ${isVertical ? 'min-h-10' : ''}
-          `}
-        >
-          {name}
-        </span>
+        <div className="w-full flex items-start justify-between gap-2">
+          <span
+            className={`
+              font-bold text-sm leading-5 text-theme-text line-clamp-2 flex-1
+              ${isVertical ? 'min-h-10' : ''}
+            `}
+          >
+            {name}
+          </span>
+
+          {!isVertical && !hideFavorite && (
+            <FavoriteButton
+              isFavorite={isFavorite}
+              onClick={onToggleFavorite}
+              className="w-7 h-7 hover:bg-theme-hover"
+              iconClassName="text-lg"
+            />
+          )}
+        </div>
 
         <div className="w-full flex flex-col gap-2 mt-auto">
           {hasReview && (
@@ -366,4 +462,4 @@ const MenuCard = ({
   )
 }
 
-export default MenuCard
+export default SingleMenu
