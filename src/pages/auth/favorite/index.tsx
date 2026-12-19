@@ -1,7 +1,8 @@
 import { useState, useMemo, useRef } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
+import { useNavigate } from 'react-router'
 
-import { CiGrid32, CiCircleList } from 'react-icons/ci'
+import { CiGrid32, CiCircleList, CiHeart } from 'react-icons/ci'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { favoriteFilterSchema, type TFavoriteFilterSchema } from '~/validators/favoriteFilter'
@@ -35,47 +36,7 @@ type SortOptionItem = {
   label: string
 }
 
-const menus: MenuItem[] = [
-  {
-    id: 'uuid-1',
-    fileId: 'uuid-1',
-    name: 'Nasi Goreng Spesial Jawa Selatan',
-    rating: {
-      value: '4.8',
-      review: '2.2K'
-    },
-    basePrice: 25000,
-    realPrice: 20000
-  },
-  {
-    id: 'uuid-2',
-    fileId: 'uuid-2',
-    name: 'Mie Goreng Jawa',
-    basePrice: 18000,
-    realPrice: 15000
-  },
-  {
-    id: 'uuid-3',
-    fileId: 'uuid-3',
-    name: 'Ayam Bakar Madu',
-    basePrice: 30000,
-    realPrice: 30000
-  },
-  {
-    id: 'uuid-4',
-    fileId: 'uuid-4',
-    name: 'Soto Ayam',
-    basePrice: 20000,
-    realPrice: 17000
-  },
-  {
-    id: 'uuid-5',
-    fileId: 'uuid-5',
-    name: 'Es Teh Manis',
-    basePrice: 8000,
-    realPrice: 8000
-  }
-]
+const menus: MenuItem[] = []
 
 const categoryList: string[] = ['Makanan', 'Minuman', 'Desert', 'bakery', 'Snack']
 
@@ -89,6 +50,8 @@ const sortOptions: SortOptionItem[] = [
 ]
 
 const PavoritePage = () => {
+  const navigate = useNavigate()
+
   const [openFilter, setOpenFilter] = useState<boolean>(false)
   const [layout, setLayout] = useState<'grid' | 'vertical'>('grid')
 
@@ -207,10 +170,8 @@ const PavoritePage = () => {
     setTimeout(() => onFilter(), 300)
   }
 
-  return (
-    <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
-      <PublicHeader title="Favorite" subtitle="Daftar menu yang adna sukai" hideBack />
-
+  const renderFilter = () => {
+    return (
       <div className="w-full flex flex-row px-3 md:px-5 gap-3 md:gap-5">
         <Accordion title="Filter Favorite" open={openFilter} onOpenChange={() => setOpenFilter(!openFilter)}>
           <FormProvider {...form}>
@@ -315,6 +276,43 @@ const PavoritePage = () => {
           </div>
         </Tooltip>
       </div>
+    )
+  }
+
+  const renderNull = () => {
+    return (
+      <div className="w-full flex-1 min-h-64 flex flex-col items-center justify-center text-center gap-4 rounded-2xl border border-dashed border-theme-border bg-theme-surface px-6 py-12">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-theme-accent-soft text-theme-accent">
+          <CiHeart className="text-3xl" />
+        </div>
+
+        <div className="flex flex-col gap-1 max-w-sm">
+          <h3 className="text-base md:text-lg font-semibold text-theme-text">
+            Belum ada menu favorit
+          </h3>
+          <p className="text-sm text-theme-text-muted">
+            Yuk tandai menu yang kamu sukai agar mudah ditemukan kembali di sini.
+          </p>
+        </div>
+
+        {showResultFilter ? (
+          <Button type="button" label="Reset Filter" variant="reset" onClick={onReset} />
+        ) : (
+          <Button
+            type="button"
+            label="Lihat Semua Menu"
+            onClick={() => navigate('/all-menus')}
+          />
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <div className="w-full h-dvh flex flex-col gap-3 md:gap-5 pb-16">
+      <PublicHeader title="Favorite" subtitle="Daftar menu yang adna sukai" hideBack />
+
+      {menus.length > 0 && renderFilter()}
 
       {showResultFilter && (
         <div className="w-full px-3 md:px-5 flex flex-wrap items-center gap-1.5">
@@ -359,10 +357,12 @@ const PavoritePage = () => {
       )}
 
       <div
-        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar px-3 md:px-5 p-3 md:pb-5"
+        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto thin-scrollbar px-3 md:px-5 p-3 md:pb-5"
         ref={contentRef}
       >
-        <MenuGroupDisplay title="" layout={layout} menus={menus} isLoading={false} />
+        {menus.length > 0 ? (
+          <MenuGroupDisplay title="" layout={layout} menus={menus} isLoading={false} />
+        ) : renderNull()}
       </div>
     </div>
   )

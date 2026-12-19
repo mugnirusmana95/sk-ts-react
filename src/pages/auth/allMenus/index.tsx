@@ -337,7 +337,7 @@ const AllMenusPage = () => {
       )}
 
       <div
-        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto no-scrollbar px-3 md:px-5 p-3 md:pb-5"
+        className="w-full flex-1 min-h-0 flex flex-col gap-16 overflow-y-auto thin-scrollbar px-3 md:px-5 p-3 md:pb-5"
         ref={contentRef}
       >
         <MenuGroupDisplay title="" layout={layout} menus={menus} isLoading={false} />
