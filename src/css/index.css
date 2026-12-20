@@ -45,12 +45,17 @@
 }
 
 @utility thin-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-theme-accent) transparent;
 
+  /* Khusus Firefox / browser yang tidak mendukung ::-webkit-scrollbar */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-theme-accent) transparent;
+  }
+
+  /* Area total scrollbar = ketebalan garis (2px) + jarak (8px) = 10px */
   &::-webkit-scrollbar {
-    width: 1px;
-    height: 1px;
+    width: 10px;
+    height: 10px;
   }
 
   &::-webkit-scrollbar-track {
@@ -59,7 +64,18 @@
 
   &::-webkit-scrollbar-thumb {
     background-color: var(--color-theme-accent);
+    background-clip: padding-box;
     border-radius: 9999px;
+  }
+
+  /* Scrollbar vertikal: jarak 8px di sisi KIRI */
+  &::-webkit-scrollbar-thumb:vertical {
+    border-left: 8px solid transparent;
+  }
+
+  /* Scrollbar horizontal: jarak 8px di sisi ATAS */
+  &::-webkit-scrollbar-thumb:horizontal {
+    border-top: 8px solid transparent;
   }
 
   &::-webkit-scrollbar-thumb:hover {

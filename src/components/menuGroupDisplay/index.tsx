@@ -353,7 +353,7 @@ const MenuGroupDisplay = ({
       case 'horizontal':
       default:
         return (
-          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory thin-scrollbar pb-3">
+          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory thin-scrollbar">
             {items.map((entry) => (
               <div key={getKey(entry)} className="snap-start shrink-0 w-44">
                 {renderItem(entry, { imageClassName: 'w-full h-32' })}
@@ -368,7 +368,7 @@ const MenuGroupDisplay = ({
 
   return (
     <div className="w-full flex flex-col">
-      <div className={`flex flex-col gap-1.5 ${layout === 'numberedList' ? 'items-center' : ''}`}>
+      <div className={`flex flex-col ${isInitialLoading ? 'gap-1.5' : 'gap-0 pb-3'} ${layout === 'numberedList' ? 'items-center' : ''}`}>
         {isInitialLoading ? (
           <>
             <div className="skeleton-shimmer h-5 w-40 rounded" />

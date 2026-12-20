@@ -59,7 +59,7 @@ const menus: MenuItem[] = [
 ]
 
 const dummyBanners = [
-  { id: 'banner-1', actionRoute: '/menus', fileId: 'file-1' },
+  { id: 'banner-1', actionRoute: 'https://www.google.com', fileId: 'file-1' },
   { id: 'banner-2', actionRoute: '/favorite', fileId: 'file-2' },
   { id: 'banner-3', actionRoute: '', fileId: 'file-3' }
 ]
